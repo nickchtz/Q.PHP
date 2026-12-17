@@ -4,6 +4,10 @@ namespace Core\Router;
 
 class Router {
 
+    private function getRoutePath(string $routeName) {
+        return APP . '/routes/' . $routeName . '.php';
+    }
+
     private function getActiveRoute():string {
         $REQUEST_URI = $_SERVER['REQUEST_URI'];
         $REQUEST_URI = substr($REQUEST_URI, 1);
@@ -12,13 +16,21 @@ class Router {
         return $route;
     }
 
-    public function loadRoute() {
 
+    public function renderRoute(string $routeName): string|false{
+        $routePath = $this->getRoutePath($routeName);
+
+        if(!file_exists($routePath)) {
+            return false;
+        }
+
+        ob_start();
+        require_once($routePath);
+        return ob_get_clean();
     }
 
     public function dispatch() {
         $route = $this->getActiveRoute();
-
-        require_once($route);
+        echo $this->renderRoute($route);
     }
 }
