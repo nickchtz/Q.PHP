@@ -6,6 +6,6 @@
 	<title>PHP Framework Project</title>
 </head>
 <body>
-
+    {{ $content }}
 </body>
 </html>

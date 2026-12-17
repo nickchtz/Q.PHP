@@ -8,3 +8,5 @@ define('ROOT', dirname(__DIR__));
 
 define('APP', ROOT . '/app');
 define('CORE', ROOT . '/core');
+
+require_once(CORE . '/init.php');
