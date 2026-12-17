@@ -9,6 +9,15 @@ define('ROOT', dirname(__DIR__));
 define('APP', ROOT . '/app');
 define('CORE', ROOT . '/core');
 
-const DEFAULT_ROUTE = 'home';
+// Configuration
+
+const CONFIG = [
+    'DEFAULT_ROUTE' => 'home'
+];
 
 require_once(CORE . '/init.php');
+
+// Initializing the app
+
+$App = new Core\Application\Application;
+$App->router->dispatch();

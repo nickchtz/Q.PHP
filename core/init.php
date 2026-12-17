@@ -1,7 +1,7 @@
 <?php
 
 spl_autoload_register(function($className) {
-    $classFile = $className . '.php';
+    $classFile = ROOT . '/' . $className . '.php';
 
     if(file_exists($classFile)) {
         require_once $classFile;
