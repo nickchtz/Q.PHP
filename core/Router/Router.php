@@ -2,7 +2,13 @@
 
 namespace Core\Router;
 
+use Core\Http\Response;
+
 class Router {
+
+    public function __construct(private Response $response) {
+
+    }
 
     private function getRoutePath(string $routeName) {
         return APP . '/routes/' . $routeName . '.php';
@@ -20,6 +26,7 @@ class Router {
         $routePath = $this->getRoutePath($routeName);
 
         if(!file_exists($routePath)) {
+            $this->response->response_code(404);
             $routePath = $this->getRoutePath('not-found');
         }
 
