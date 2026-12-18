@@ -7,7 +7,6 @@ use Core\Http\Response;
 class Router {
 
     public function __construct(private Response $response) {
-
     }
 
     private function getRoutePath(string $routeName) {
@@ -19,20 +18,36 @@ class Router {
         $REQUEST_URI = substr($REQUEST_URI, 1);
 
         $route = !empty($REQUEST_URI) ? $REQUEST_URI : CONFIG['DEFAULT_ROUTE'];
+
+        if (!file_exists($this->getRoutePath($route))) {
+            $this->response->response_code(404);
+            $route = 'not-found';
+        }
+
         return $route;
     }
 
-    public function renderRoute(string $routeName): string|false{
-        $routePath = $this->getRoutePath($routeName);
+    public function loadRouteContent(string $path): string|false {
+        ob_start();
+        require_once($path);
+        return ob_get_clean();
+    }
 
-        if(!file_exists($routePath)) {
-            $this->response->response_code(404);
-            $routePath = $this->getRoutePath('not-found');
+    // This function will be refactored to support nested layouts
+
+    public function loadLayoutContent(): string|false {
+        return $this->loadRouteContent($this->getRoutePath('layout'));
+    }
+
+    public function renderRoute(string $routeName): string|false {
+        $content = $this->loadRouteContent($this->getRoutePath($routeName));
+        $layout = $this->loadLayoutContent();
+
+        if ($content === false || $layout === false) {
+            return false;
         }
 
-        ob_start();
-        require_once($routePath);
-        return ob_get_clean();
+        return str_replace('{{ slot }}', $content, $layout);
     }
 
     public function dispatch() {

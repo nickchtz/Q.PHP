@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+
+:root {
+    --color-primary: #8cff98;
+
+    --color-foreground-dark: #031926;
+
+    --font-size-base: 1rem;
+    --font-size-sm: 0.9rem;
+}
+
+/* Reset */
+
+* {
+    padding: 0;
+    margin: 0;
+
+    box-sizing: border-box;
+
+    font: inherit;
+    font-family: 'Bricolage Grotesque';
+}
+
+/* Container */
+
+.container {
+    max-inline-size: 1100px;
+    margin-inline: auto;
+}
+
+/* Text Utility Classes */
+
+.text-italic {
+    font-style: italic;
+}
+
+.badge-primary {
+    display: inline-block;
+
+    padding: 0.3rem 0.5rem;
+
+    border-radius: 0.2rem;
+
+    color: var(--color-foreground-dark);
+    font-weight: 600;
+    background-color: var(--color-primary);
+}
+
+/* Button */
+
+.button {
+    display: inline-block;
+
+    padding: 0.6rem 0.8rem;
+
+    background: var(--color-primary);
+
+    color: var(--color-foreground-dark);
+    font-weight: 600;
+    text-decoration: none;
+
+    border-radius: 100vh;
+}
+
+/* Navigation Bar */
+
+header {
+    margin-top: 1rem;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+header .logo img{
+    height: 40px;
+}
+
+header nav ul {
+    list-style: none;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-around;
+
+    gap: 1.5rem;
+
+    a {
+        color: var(--color-foreground-dark);
+        text-decoration: none;
+    }
+}
+
+/* Hero Section */
+
+.hero {
+    margin-top: 6rem;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    h1 {
+        font-size: 6rem;
+        text-align: center;
+        text-wrap: pretty;
+
+        letter-spacing: -0.5px;
+        line-height: 80%;
+
+        margin-bottom: 2rem;
+    }
+
+    p {
+        text-align: center;
+        font-size: var(--font-size-sm);
+
+        margin-bottom: 2.5rem;
+    }
+}
