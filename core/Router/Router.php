@@ -16,12 +16,11 @@ class Router {
         return $route;
     }
 
-
     public function renderRoute(string $routeName): string|false{
         $routePath = $this->getRoutePath($routeName);
 
         if(!file_exists($routePath)) {
-            return false;
+            $routePath = $this->getRoutePath('not-found');
         }
 
         ob_start();
