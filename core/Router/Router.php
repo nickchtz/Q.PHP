@@ -17,6 +17,12 @@ class Router {
         $REQUEST_URI = $_SERVER['REQUEST_URI'];
         $REQUEST_URI = substr($REQUEST_URI, 1);
 
+        $searchParamPos = strpos($REQUEST_URI, '?') ?? false;
+
+        if($searchParamPos) {
+            $REQUEST_URI = substr($REQUEST_URI, 0, $searchParamPos);
+        }
+
         $route = !empty($REQUEST_URI) ? $REQUEST_URI : CONFIG['DEFAULT_ROUTE'];
 
         if (!file_exists($this->getRoutePath($route))) {

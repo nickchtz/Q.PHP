@@ -1,8 +1,3 @@
-<?php
-    // I will improve templating later
-?>
-
-<?php require_once APP . '/components/navigation-bar.php' ?>
 
 <div class="container">
     <section class="hero">
@@ -10,7 +5,10 @@
 
         <p>Jumpstart your projects with <span class="badge-primary">Q.PHP</span>. Speed up your workflow. Achieve more with less.</p>
 
-        <a href="page" class="button">Read documentation</a>
+        <div class="actions">
+            <a href="/auth/login" class="button">Account</a>
+            <a href="/documentation" class="button">Read documentation <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
     </section>
 </div>
 

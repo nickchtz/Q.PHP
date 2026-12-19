@@ -1,4 +1,3 @@
-<?php require_once APP . '/components/navigation-bar.php' ?>
 
 <div class="container">
     <section class="error-404">

@@ -48,6 +48,14 @@
 
 /* Button */
 
+input {
+    padding: 0.8rem 1rem;
+    width: 100%;
+
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 100vh;
+}
+
 .button {
     display: inline-block;
 
@@ -59,6 +67,7 @@
     font-weight: 600;
     text-decoration: none;
 
+    border: none;
     border-radius: 100vh;
 }
 
@@ -144,6 +153,13 @@ header nav ul {
         text-align: center;
         margin-bottom: 2.5rem;
     }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        justify-items: center;
+        gap: 0.5rem;
+    }
 }
 
 /* Features Section */
@@ -171,5 +187,28 @@ header nav ul {
     h2 {
         font-size: 1.8rem;
         font-weight: bold;
+    }
+}
+
+/* Authentication Form */
+
+.authentication-form {
+    margin-top: 6rem;
+
+    max-width: 500px;
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    text-align: center;
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .input {
+        margin-bottom: 1rem;
     }
 }
