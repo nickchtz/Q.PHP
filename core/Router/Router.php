@@ -3,14 +3,16 @@
 namespace Core\Router;
 
 use Core\Http\Response;
+use Core\Eyecandy\Templating;
+use Core\Eyecandy\View;
 
 class Router {
 
-    public function __construct(private Response $response) {
-    }
-
-    private function getRoutePath(string $routeName) {
-        return APP . '/routes/' . $routeName . '.php';
+    public function __construct(
+        private Response $response,
+        private Templating $templating,
+        private View $view
+    ) {
     }
 
     private function getActiveRoute():string {
@@ -25,7 +27,7 @@ class Router {
 
         $route = !empty($REQUEST_URI) ? $REQUEST_URI : CONFIG['DEFAULT_ROUTE'];
 
-        if (!file_exists($this->getRoutePath($route))) {
+        if (!file_exists(getRoutePath($route))) {
             $this->response->response_code(404);
             $route = 'not-found';
         }
@@ -33,31 +35,9 @@ class Router {
         return $route;
     }
 
-    public function loadRouteContent(string $path): string|false {
-        ob_start();
-        require_once($path);
-        return ob_get_clean();
-    }
-
-    // This function will be refactored to support nested layouts
-
-    public function loadLayoutContent(): string|false {
-        return $this->loadRouteContent($this->getRoutePath('layout'));
-    }
-
-    public function renderRoute(string $routeName): string|false {
-        $content = $this->loadRouteContent($this->getRoutePath($routeName));
-        $layout = $this->loadLayoutContent();
-
-        if ($content === false || $layout === false) {
-            return false;
-        }
-
-        return str_replace('{{ slot }}', $content, $layout);
-    }
-
     public function dispatch() {
         $route = $this->getActiveRoute();
-        echo $this->renderRoute($route);
+
+        echo $this->view->renderRoute($route);
     }
 }
