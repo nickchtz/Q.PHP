@@ -11,6 +11,6 @@
                 <li><a href="/about">About</a></li>
             </ul>
         </nav>
-        <a href="#" class="button">Documentation</a>
+        <a href="#" class="button">Documentation <i class="fa-solid fa-arrow-right"></i></a>
     </header>
 </div>
