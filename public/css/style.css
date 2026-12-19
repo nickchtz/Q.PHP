@@ -2,11 +2,11 @@
 
 :root {
     --color-primary: #8cff98;
+    --color-primary-tint: #f1fff2;
 
     --color-foreground-dark: #031926;
 
     --font-size-base: 1rem;
-    --font-size-sm: 0.9rem;
 }
 
 /* Reset */
@@ -74,7 +74,7 @@ header {
 }
 
 header .logo img{
-    height: 40px;
+    height: 30px;
 }
 
 header nav ul {
@@ -96,7 +96,13 @@ header nav ul {
 /* Hero Section */
 
 .hero {
+    border-radius: 1rem;
+
+    background-color: var(--color-primary-tint);
+
     margin-top: 6rem;
+
+    padding-block: 6rem;
 
     display: flex;
     flex-direction: column;
@@ -115,8 +121,6 @@ header nav ul {
 
     p {
         text-align: center;
-        font-size: var(--font-size-sm);
-
         margin-bottom: 2.5rem;
     }
 }
