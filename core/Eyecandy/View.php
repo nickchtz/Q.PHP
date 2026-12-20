@@ -9,15 +9,34 @@ class View {
         return ob_get_clean();
     }
 
+    public function generateNestedLayout(array $layouts): string {
+        $prerenderedNestedLayouts = [];
 
+        foreach ($layouts as $layout) {
+            ob_start();
+            require $layout;
+            $prerenderedNestedLayouts[] = ob_get_clean();
+        }
 
-    public function loadLayoutContent(): string|false {
-        return $this->loadRouteContent(getRoutePath('layout'));
+        $renderedNestedLayout = '';
+
+        foreach (array_reverse($prerenderedNestedLayouts) as $index => $prerenderedNestedLayout) {
+            // The last prerendered layout does not get its slot replaced
+
+            if ($index === 0) {
+               $renderedNestedLayout = $prerenderedNestedLayout;
+               continue;
+            }
+
+            $renderedNestedLayout = str_replace('{{ slot }}', $renderedNestedLayout, $prerenderedNestedLayout);
+        }
+
+        return $renderedNestedLayout;
     }
 
-    public function renderRoute(string $routeName): string|false {
+    public function renderRoute(string $routeName, array $layouts): string|false {
         $content = $this->loadRouteContent(getRoutePath($routeName));
-        $layout = $this->loadLayoutContent();
+        $layout = $this->generateNestedLayout($layouts);
 
         if ($content === false || $layout === false) {
             return false;

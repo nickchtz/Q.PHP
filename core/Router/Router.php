@@ -72,9 +72,7 @@ class Router {
     public function dispatch() {
         $route = $this->getActiveRoute();
         $layouts = $this->getLayouts($route);
-        // $layout  = $this->view->
-        //
-        // No idea how to approachrendering the nensted layouts
 
+        echo $this->view->renderRoute($route, $layouts);
     }
 }
