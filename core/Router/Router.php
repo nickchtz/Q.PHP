@@ -5,6 +5,9 @@ namespace Core\Router;
 use Core\Http\Response;
 use Core\Eyecandy\Templating;
 use Core\Eyecandy\View;
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 class Router {
 
@@ -35,9 +38,42 @@ class Router {
         return $route;
     }
 
+    private function getLayouts(string $activeRoute): array {
+        $routesFolder = realpath(APP . '/routes');
+        $activeRoutePath = realpath(getRoutePath($activeRoute));
+
+        $layouts = [];
+
+        $dir = dirname($activeRoutePath);
+
+        while(true) {
+            $layout = $dir . '/layout.php';
+
+            if(is_file($layout)) {
+                $layouts[] = $layout;
+            }
+
+            if ($dir === $routesFolder) {
+                break;
+            }
+
+            $parent = dirname($dir);
+
+            if ($parent === $dir) {
+               break;
+            }
+
+            $dir = $parent;
+        }
+
+        return $layouts;
+    }
+
     public function dispatch() {
         $route = $this->getActiveRoute();
 
-        echo $this->view->renderRoute($route);
+        $this->getLayouts($route);
+
+        // echo $this->view->renderRoute($route);
     }
 }

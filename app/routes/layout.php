@@ -13,5 +13,7 @@
     <?php require_once APP . '/components/navigation-bar.php' ?>
 
     {{ slot }}
+
+    <?php require_once APP . '/components/footer.php' ?>
 </body>
 </html>

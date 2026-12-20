@@ -6,7 +6,7 @@
         <p>Jumpstart your projects with <span class="badge-primary">Q.PHP</span> Speed up your workflow. Achieve more with less.</p>
 
         <div class="actions">
-            <a href="/auth/login" class="button">Account</a>
+            <a href="/auth/sign-in" class="button">Account</a>
             <a href="/documentation" class="button">Read documentation <i class="fa-solid fa-arrow-right"></i></a>
         </div>
     </section>

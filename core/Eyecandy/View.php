@@ -9,6 +9,9 @@ class View {
         return ob_get_clean();
     }
 
+    // Generate a single layout my merging all of the layouts
+    // the last slot will be replaced by the content
+
     public function loadLayoutContent(): string|false {
         return $this->loadRouteContent(getRoutePath('layout'));
     }
