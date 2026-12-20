@@ -38,13 +38,13 @@ class Router {
         return $route;
     }
 
-    private function getLayouts(string $activeRoute): array {
+    private function getLayouts(string $route): array {
         $routesFolder = realpath(APP . '/routes');
-        $activeRoutePath = realpath(getRoutePath($activeRoute));
+        $routePath = realpath(getRoutePath($route));
 
         $layouts = [];
 
-        $dir = dirname($activeRoutePath);
+        $dir = dirname($routePath);
 
         while(true) {
             $layout = $dir . '/layout.php';
@@ -66,14 +66,15 @@ class Router {
             $dir = $parent;
         }
 
-        return $layouts;
+        return array_reverse($layouts);
     }
 
     public function dispatch() {
         $route = $this->getActiveRoute();
+        $layouts = $this->getLayouts($route);
+        // $layout  = $this->view->
+        //
+        // No idea how to approachrendering the nensted layouts
 
-        $this->getLayouts($route);
-
-        // echo $this->view->renderRoute($route);
     }
 }
