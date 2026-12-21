@@ -1,10 +1,3 @@
-<?php
-    $data['username'] = '<script>alert("hello world");</script>';
-
-?>
-
-{{ not_found }}
-
 <div class="container">
     <section class="hero">
         <h1><span class="text-italic">Tiny</span> framework for <span class="text-italic">tiny</span> projects</h1>
@@ -17,8 +10,6 @@
         </div>
     </section>
 </div>
-
-@{{ username }}
 
 <div class="container">
 	<div class="features">
