@@ -71,7 +71,8 @@ class Router {
         $layouts = $this->getLayouts($route);
         $page = $this->view->renderRoute($route, $layouts);
 
-        $templating = $this->templating->parseVariables($page);
+        $renderedPage = $this->templating->parseVariables($page, $this->view->getViewData());
 
+        echo $renderedPage;
     }
 }

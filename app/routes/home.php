@@ -1,3 +1,10 @@
+<?php
+    $data['username'] = '<script>alert("hello world");</script>';
+
+?>
+
+{{ not_found }}
+
 <div class="container">
     <section class="hero">
         <h1><span class="text-italic">Tiny</span> framework for <span class="text-italic">tiny</span> projects</h1>
@@ -11,7 +18,7 @@
     </section>
 </div>
 
-{{ variable }} {{ second_variable }}
+@{{ username }}
 
 <div class="container">
 	<div class="features">

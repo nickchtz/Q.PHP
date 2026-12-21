@@ -5,9 +5,16 @@ namespace Core\Eyecandy;
 use Core\Eyecandy\Templating;
 
 class View {
+    private array $viewData = [];
+
+    public function getViewData():array {
+        return $this->viewData;
+    }
+
     public function loadRouteContent(string $path): string|false {
         ob_start();
         require_once($path);
+        $this->viewData = $data ?? [];
         return ob_get_clean();
     }
 
