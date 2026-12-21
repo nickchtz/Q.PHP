@@ -1,3 +1,7 @@
+<?php
+
+?>
+
 <h1>Sign in to your account</h1>
 
 <form method="POST">

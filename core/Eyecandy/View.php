@@ -2,6 +2,8 @@
 
 namespace Core\Eyecandy;
 
+use Core\Eyecandy\Templating;
+
 class View {
     public function loadRouteContent(string $path): string|false {
         ob_start();

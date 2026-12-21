@@ -5,9 +5,6 @@ namespace Core\Router;
 use Core\Http\Response;
 use Core\Eyecandy\Templating;
 use Core\Eyecandy\View;
-use FilesystemIterator;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
 
 class Router {
 
@@ -47,7 +44,7 @@ class Router {
         $dir = dirname($routePath);
 
         while(true) {
-            $layout = $dir . '/layout.php';
+            $layout = $dir . '/+layout.php';
 
             if(is_file($layout)) {
                 $layouts[] = $layout;
@@ -72,7 +69,9 @@ class Router {
     public function dispatch() {
         $route = $this->getActiveRoute();
         $layouts = $this->getLayouts($route);
+        $page = $this->view->renderRoute($route, $layouts);
 
-        echo $this->view->renderRoute($route, $layouts);
+        $templating = $this->templating->parseVariables($page);
+
     }
 }
