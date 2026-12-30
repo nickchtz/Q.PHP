@@ -11,6 +11,9 @@
     <div class="input">
         <input type="password" placeholder="********" name="password">
     </div>
+
+    <c-input />
+
     <button class="button">Sign In <i class="fa-solid fa-arrow-right"></i></button>
     <a href="/auth/sign-up">Not a user? Sign Up</a>
 </form>

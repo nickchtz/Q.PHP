@@ -1,6 +1,6 @@
 <?php
 
-define('SRV_ROOT', 'http://localhost:3000');
+define('SRV_ROOT', 'http://localhost:3222');
 
 // Root Directory of the project
 define('ROOT', dirname(__DIR__));
@@ -13,7 +13,12 @@ define('CORE', ROOT . '/core');
 // Configuration
 
 const CONFIG = [
-    'DEFAULT_ROUTE' => 'home'
+    'DEFAULT_ROUTE' => 'home',
+    'DATABASE' => [
+        'DSN' => 'mysql:host=localhost;port=3306;dbname=qphp',
+        'USERNAME' => 'root',
+        'PASSWORD' => ''
+    ]
 ];
 
 require_once(CORE . '/init.php');

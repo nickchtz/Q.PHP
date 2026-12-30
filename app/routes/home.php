@@ -1,6 +1,10 @@
 <div class="container">
     <section class="hero">
-        <h1><span class="text-italic">Tiny</span> framework for <span class="text-italic">tiny</span> projects</h1>
+        <h1>
+            <img src="<?=SRV_ROOT;?>/img/q-php-logo.png" height="60" />
+            the <span class="text-italic">tiny</span> framework for <span class="text-italic">tiny</span> projects
+            <img src="<?=SRV_ROOT;?>/img/hero-section-cloud.png" height="80" />
+        </h1>
 
         <p>Jumpstart your projects with <span class="badge-primary">Q.PHP</span> Speed up your workflow. Achieve more with less.</p>
 
