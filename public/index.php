@@ -12,6 +12,9 @@ define('CORE', ROOT . '/core');
 
 // Configuration
 
+// This is a temporary fix, eventually I will add .env file support, lol
+// Can't be bothered to deal with this at the moment
+
 const CONFIG = [
     'DEFAULT_ROUTE' => 'home',
     'DATABASE' => [
