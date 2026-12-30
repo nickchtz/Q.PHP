@@ -9,3 +9,4 @@ spl_autoload_register(function($className) {
 });
 
 require_once CORE . '/Helpers/route_helpers.php';
+require_once CORE . '/Helpers/debug_helpers.php';
