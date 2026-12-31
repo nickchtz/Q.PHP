@@ -183,7 +183,7 @@ header nav ul {
 
     background-color: var(--color-primary-tint);
 
-    margin-top: 6rem;
+    margin-top: 2rem;
 
     padding-block: 6rem;
 
@@ -247,19 +247,22 @@ header nav ul {
     h2 {
         font-size: 1.8rem;
         font-weight: bold;
+        /*min-height: 2lh;*/
     }
 }
 
 /* Authentication Form */
 
 .authentication-form {
-    margin-top: 6rem;
 
     max-width: 450px;
-    margin-inline: auto;
 
     display: flex;
     flex-direction: column;
+
+    margin-top: 6rem;
+    margin-inline: auto;
+
 
     text-align: center;
 
